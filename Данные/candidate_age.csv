@@ -1,0 +1,65 @@
+year,election_date,candidate,birth,opponent,age_days,opponent_age_days,won,birth_source
+1900,1900-11-06,William McKinley,1843-01-29,William Jennings Bryan,21100,14841,1,https://en.wikipedia.org/wiki/William_McKinley
+1900,1900-11-06,William Jennings Bryan,1860-03-19,William McKinley,14841,21100,0,https://en.wikipedia.org/wiki/William_Jennings_Bryan
+1904,1904-11-08,Theodore Roosevelt,1858-10-27,Alton Brooks Parker,16813,19170,1,https://en.wikipedia.org/wiki/Theodore_Roosevelt
+1904,1904-11-08,Alton Brooks Parker,1852-05-14,Theodore Roosevelt,19170,16813,0,https://en.wikipedia.org/wiki/Alton_Brooks_Parker
+1908,1908-11-03,William Howard Taft,1857-09-15,William Jennings Bryan,18676,17760,1,https://en.wikipedia.org/wiki/William_Howard_Taft
+1908,1908-11-03,William Jennings Bryan,1860-03-19,William Howard Taft,17760,18676,0,https://en.wikipedia.org/wiki/William_Jennings_Bryan
+1912,1912-11-05,Woodrow Wilson,1856-12-28,Theodore Roosevelt,20400,19732,1,https://en.wikipedia.org/wiki/Woodrow_Wilson
+1912,1912-11-05,Theodore Roosevelt,1858-10-27,Woodrow Wilson,19732,20400,0,https://en.wikipedia.org/wiki/Theodore_Roosevelt
+1916,1916-11-07,Woodrow Wilson,1856-12-28,Charles Evans Hughes,21863,19933,1,https://en.wikipedia.org/wiki/Woodrow_Wilson
+1916,1916-11-07,Charles Evans Hughes,1862-04-11,Woodrow Wilson,19933,21863,0,https://en.wikipedia.org/wiki/Charles_Evans_Hughes
+1920,1920-11-02,Warren G. Harding,1865-11-02,James M. Cox,20088,18478,1,https://en.wikipedia.org/wiki/Warren_G._Harding
+1920,1920-11-02,James M. Cox,1870-03-31,Warren G. Harding,18478,20088,0,https://en.wikipedia.org/wiki/James_M._Cox
+1924,1924-11-04,Calvin Coolidge,1872-07-04,John W. Davis,19115,18832,1,https://en.wikipedia.org/wiki/Calvin_Coolidge
+1924,1924-11-04,John W. Davis,1873-04-13,Calvin Coolidge,18832,19115,0,https://en.wikipedia.org/wiki/John_W._Davis
+1928,1928-11-06,Herbert Hoover,1874-08-10,Al Smith,19811,20034,1,https://en.wikipedia.org/wiki/Herbert_Hoover
+1928,1928-11-06,Al Smith,1873-12-30,Herbert Hoover,20034,19811,0,https://en.wikipedia.org/wiki/Al_Smith
+1932,1932-11-08,Franklin D. Roosevelt,1882-01-30,Herbert Hoover,18544,21274,1,https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+1932,1932-11-08,Herbert Hoover,1874-08-10,Franklin D. Roosevelt,21274,18544,0,https://en.wikipedia.org/wiki/Herbert_Hoover
+1936,1936-11-03,Franklin D. Roosevelt,1882-01-30,Alf Landon,20000,17952,1,https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+1936,1936-11-03,Alf Landon,1887-09-09,Franklin D. Roosevelt,17952,20000,0,https://en.wikipedia.org/wiki/Alf_Landon
+1940,1940-11-05,Franklin D. Roosevelt,1882-01-30,Wendell Willkie,21463,17792,1,https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+1940,1940-11-05,Wendell Willkie,1892-02-18,Franklin D. Roosevelt,17792,21463,0,https://en.wikipedia.org/wiki/Wendell_Willkie
+1944,1944-11-07,Franklin D. Roosevelt,1882-01-30,Thomas E. Dewey,22926,15569,1,https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+1944,1944-11-07,Thomas E. Dewey,1902-03-24,Franklin D. Roosevelt,15569,22926,0,https://en.wikipedia.org/wiki/Thomas_E._Dewey
+1948,1948-11-02,Harry S. Truman,1884-05-08,Thomas E. Dewey,23553,17025,1,https://en.wikipedia.org/wiki/Harry_S._Truman
+1948,1948-11-02,Thomas E. Dewey,1902-03-24,Harry S. Truman,17025,23553,0,https://en.wikipedia.org/wiki/Thomas_E._Dewey
+1952,1952-11-04,Dwight D. Eisenhower,1890-10-14,Adlai Stevenson II,22666,19265,1,https://en.wikipedia.org/wiki/Dwight_D._Eisenhower
+1952,1952-11-04,Adlai Stevenson II,1900-02-05,Dwight D. Eisenhower,19265,22666,0,https://en.wikipedia.org/wiki/Adlai_Stevenson_II
+1956,1956-11-06,Dwight D. Eisenhower,1890-10-14,Adlai Stevenson II,24129,20728,1,https://en.wikipedia.org/wiki/Dwight_D._Eisenhower
+1956,1956-11-06,Adlai Stevenson II,1900-02-05,Dwight D. Eisenhower,20728,24129,0,https://en.wikipedia.org/wiki/Adlai_Stevenson_II
+1960,1960-11-08,John F. Kennedy,1917-05-29,Richard Nixon,15869,17470,1,https://en.wikipedia.org/wiki/John_F._Kennedy
+1960,1960-11-08,Richard Nixon,1913-01-09,John F. Kennedy,17470,15869,0,https://en.wikipedia.org/wiki/Richard_Nixon
+1964,1964-11-03,Lyndon B. Johnson,1908-08-27,Barry Goldwater,20522,20394,1,https://en.wikipedia.org/wiki/Lyndon_B._Johnson
+1964,1964-11-03,Barry Goldwater,1909-01-02,Lyndon B. Johnson,20394,20522,0,https://en.wikipedia.org/wiki/Barry_Goldwater
+1968,1968-11-05,Richard Nixon,1913-01-09,Hubert Humphrey,20389,20982,1,https://en.wikipedia.org/wiki/Richard_Nixon
+1968,1968-11-05,Hubert Humphrey,1911-05-27,Richard Nixon,20982,20389,0,https://en.wikipedia.org/wiki/Hubert_Humphrey
+1972,1972-11-07,Richard Nixon,1913-01-09,George McGovern,21852,18374,1,https://en.wikipedia.org/wiki/Richard_Nixon
+1972,1972-11-07,George McGovern,1922-07-19,Richard Nixon,18374,21852,0,https://en.wikipedia.org/wiki/George_McGovern
+1976,1976-11-02,Jimmy Carter,1924-10-01,Gerald Ford,19025,23122,1,https://en.wikipedia.org/wiki/Jimmy_Carter
+1976,1976-11-02,Gerald Ford,1913-07-14,Jimmy Carter,23122,19025,0,https://en.wikipedia.org/wiki/Gerald_Ford
+1980,1980-11-04,Ronald Reagan,1911-02-06,Jimmy Carter,25474,20488,1,https://en.wikipedia.org/wiki/Ronald_Reagan
+1980,1980-11-04,Jimmy Carter,1924-10-01,Ronald Reagan,20488,25474,0,https://en.wikipedia.org/wiki/Jimmy_Carter
+1984,1984-11-06,Ronald Reagan,1911-02-06,Walter Mondale,26937,20760,1,https://en.wikipedia.org/wiki/Ronald_Reagan
+1984,1984-11-06,Walter Mondale,1928-01-05,Ronald Reagan,20760,26937,0,https://en.wikipedia.org/wiki/Walter_Mondale
+1988,1988-11-08,George H. W. Bush,1924-06-12,Michael Dukakis,23525,20094,1,https://en.wikipedia.org/wiki/George_H._W._Bush
+1988,1988-11-08,Michael Dukakis,1933-11-03,George H. W. Bush,20094,23525,0,https://en.wikipedia.org/wiki/Michael_Dukakis
+1992,1992-11-03,Bill Clinton,1946-08-19,George H. W. Bush,16878,24981,1,https://en.wikipedia.org/wiki/Bill_Clinton
+1992,1992-11-03,George H. W. Bush,1924-06-12,Bill Clinton,24981,16878,0,https://en.wikipedia.org/wiki/George_H._W._Bush
+1996,1996-11-05,Bill Clinton,1946-08-19,Bob Dole,18341,26770,1,https://en.wikipedia.org/wiki/Bill_Clinton
+1996,1996-11-05,Bob Dole,1923-07-22,Bill Clinton,26770,18341,0,https://en.wikipedia.org/wiki/Bob_Dole
+2000,2000-11-07,George W. Bush,1946-07-06,Al Gore,19848,19214,1,https://en.wikipedia.org/wiki/George_W._Bush
+2000,2000-11-07,Al Gore,1948-03-31,George W. Bush,19214,19848,0,https://en.wikipedia.org/wiki/Al_Gore
+2004,2004-11-02,George W. Bush,1946-07-06,John Kerry,21304,22242,1,https://en.wikipedia.org/wiki/George_W._Bush
+2004,2004-11-02,John Kerry,1943-12-11,George W. Bush,22242,21304,0,https://en.wikipedia.org/wiki/John_Kerry
+2008,2008-11-04,Barack Obama,1961-08-04,John McCain,17259,26365,1,https://en.wikipedia.org/wiki/Barack_Obama
+2008,2008-11-04,John McCain,1936-08-29,Barack Obama,26365,17259,0,https://en.wikipedia.org/wiki/John_McCain
+2012,2012-11-06,Barack Obama,1961-08-04,Mitt Romney,18722,23981,1,https://en.wikipedia.org/wiki/Barack_Obama
+2012,2012-11-06,Mitt Romney,1947-03-12,Barack Obama,23981,18722,0,https://en.wikipedia.org/wiki/Mitt_Romney
+2016,2016-11-08,Donald Trump,1946-06-14,Hillary Clinton,25715,25216,1,https://en.wikipedia.org/wiki/Donald_Trump
+2016,2016-11-08,Hillary Clinton,1947-10-26,Donald Trump,25216,25715,0,https://en.wikipedia.org/wiki/Hillary_Clinton
+2020,2020-11-03,Joe Biden,1942-11-20,Donald Trump,28473,27171,1,https://en.wikipedia.org/wiki/Joe_Biden
+2020,2020-11-03,Donald Trump,1946-06-14,Joe Biden,27171,28473,0,https://en.wikipedia.org/wiki/Donald_Trump
+2024,2024-11-05,Donald Trump,1946-06-14,Kamala Harris,28634,21931,1,https://en.wikipedia.org/wiki/Donald_Trump
+2024,2024-11-05,Kamala Harris,1964-10-20,Donald Trump,21931,28634,0,https://en.wikipedia.org/wiki/Kamala_Harris

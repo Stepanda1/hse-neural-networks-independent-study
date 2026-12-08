@@ -1,2 +1,5 @@
 openpyxl
 matplotlib
+numpy
+pandas
+scikit-learn
