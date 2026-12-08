@@ -58,18 +58,29 @@ def draw_figure(winners, model):
         figsize=(8.5, 2.8),
         layout="constrained",
     )
-    # Каждая точка слева соответствует одному году выборов.
-    age_gap = (winners["age_days"] - winners["opponent_age_days"]) / DAYS_PER_YEAR
-    history.axhline(0, color="0.55", linewidth=0.8)
-    history.plot(
-        winners["year"], age_gap, "o-", color="#245176", markersize=3, linewidth=1.2
-    )
+    # Сравниваем соперников на день одних и тех же выборов.
+    for column, label, style, color in [
+        ("age_days", "Победитель", "o-", "#245176"),
+        ("opponent_age_days", "Соперник", "s--", "#aa542c"),
+    ]:
+        history.plot(
+            winners["year"],
+            winners[column] / DAYS_PER_YEAR,
+            style,
+            label=label,
+            color=color,
+            markersize=3,
+            linewidth=1.2,
+        )
     history.set(
-        title="Кто был старше?",
+        title="Возраст участников выборов",
         xlabel="Год выборов",
-        ylabel="Возраст победителя минус\nвозраст соперника, лет",
+        ylabel="Возраст, лет",
+        ylim=(0, 80),
+        yticks=range(0, 81, 20),
         xticks=[1900, 1940, 1980, 2024],
     )
+    history.legend(loc="lower left", fontsize=8, frameon=False)
 
     # Справа меняем только возраст кандидата. Каждая линия соответствует
     # одному возрасту соперника, который остаётся постоянным.
