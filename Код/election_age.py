@@ -5,6 +5,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import FunctionTransformer
+from threadpoolctl import threadpool_limits
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -23,32 +27,62 @@ def ages_in_years(rows):
     return rows[AGE_COLUMNS].to_numpy() / DAYS_PER_YEAR
 
 
-def fit_age_model(training):
-    # Настраиваем шкалу возрастов только по ранним выборам.
-    model = make_pipeline(
-        StandardScaler(),
-        MLPClassifier(
-            hidden_layer_sizes=(2,),
-            activation="tanh",
-            solver="lbfgs",
-            alpha=1,
-            max_iter=2000,
-            random_state=42,
-        ),
+def gaussian_response(distances):
+    """Отклик нейрона максимален в центре и убывает с расстоянием."""
+    return np.exp(-0.5 * distances**2)
+
+
+def make_model(kind, size):
+    if kind == "Персептрон":
+        layers = [
+            MLPClassifier(
+                hidden_layer_sizes=(size,),
+                activation="tanh",
+                solver="lbfgs",
+                alpha=1,
+                max_iter=2000,
+                random_state=42,
+            )
+        ]
+    elif kind == "Радиально-базисная":
+        # Центры скрытых нейронов ищем по возрастам, без меток победы.
+        layers = [
+            KMeans(n_clusters=size, random_state=42, n_init=10),
+            FunctionTransformer(gaussian_response),
+            LogisticRegression(C=1, max_iter=2000),
+        ]
+    else:
+        raise ValueError(kind)
+    return make_pipeline(StandardScaler(), *layers)
+
+
+def fit_model(kind, size, training):
+    return make_model(kind, size).fit(ages_in_years(training), training["won"])
+
+
+def predict_winners(model, rows):
+    scores = model.predict_proba(ages_in_years(rows))[:, 1]
+    # При равных оценках выбираем по имени, независимо от порядка строк.
+    ranked = rows.assign(score=scores).sort_values(
+        ["year", "score", "candidate"], ascending=[True, False, True]
     )
-    ages = ages_in_years(training)
-    return model.fit(ages, training["won"])
+    return ranked.drop_duplicates("year").set_index("year")
 
 
-def check_predictions(model, test):
-    # В одном году есть две строки: каждый участник по очереди стоит первым.
-    # Победителем считаем кандидата, которому сеть дала большую оценку.
-    ages = ages_in_years(test)
-    scores = model.predict_proba(ages)[:, 1]
-    predictions = test.assign(score=scores)
-    selected = predictions.loc[predictions.groupby("year")["score"].idxmax()]
-    print(selected[["year", "candidate", "won"]].to_string(index=False))
-    print(f"Верных прогнозов сети: {selected['won'].sum()} из {len(selected)}")
+def choose_size(kind, development):
+    # Учим на всех предыдущих кампаниях, проверяем на следующих четырёх.
+    totals = {}
+    for size in (2, 4, 6):
+        hits = []
+        for start in (1948, 1964, 1980):
+            training = development[development.year < start]
+            validation = development[development.year.between(start, start + 12)]
+            model = fit_model(kind, size, training)
+            hits.append(int(predict_winners(model, validation)["won"].sum()))
+        totals[size] = sum(hits)
+        print(f"{kind}, {size} нейронов: {hits}, всего {sum(hits)}/12")
+    # При равной точности оставляем меньшую сеть.
+    return max(totals, key=lambda size: (totals[size], -size))
 
 
 def draw_figure(winners, model):
@@ -97,7 +131,7 @@ def draw_figure(winners, model):
         )
         print(f"Сопернику {opponent_age} лет: {scores.round(3)}")
     response.set(
-        title="Как меняется ответ сети?",
+        title="Оценка персептрона",
         xlabel="Возраст кандидата, лет",
         ylabel="Оценка сети",
         xticks=candidate_ages,
@@ -123,10 +157,17 @@ def main():
         older_wins = (group["age_days"] > group["opponent_age_days"]).sum()
         print(f"{label}: побед старшего кандидата: {older_wins} из {len(group)}")
     early = data["year"] < FIRST_TEST_YEAR
-    model = fit_age_model(data.loc[early])
-    check_predictions(model, data.loc[~early])
-    draw_figure(winners, model)
+    development, test = data.loc[early], data.loc[~early]
+    kinds = ("Персептрон", "Радиально-базисная")
+    sizes = {kind: choose_size(kind, development) for kind in kinds}
+    models = {kind: fit_model(kind, sizes[kind], development) for kind in kinds}
+    for kind, model in models.items():
+        picks = predict_winners(model, test)
+        print(f"{kind}, {sizes[kind]} нейронов, тест: {picks.won.sum()}/{len(picks)}")
+        print(picks[["candidate", "won"]].to_string())
+    draw_figure(winners, models["Персептрон"])
 
 
 if __name__ == "__main__":
-    main()
+    with threadpool_limits(limits=1):
+        main()
