@@ -158,8 +158,80 @@ def draw_figure(winners, errors):
     plt.close(fig)
 
 
+def inspect_data(data):
+    """Сверяем даты, взаимность пар и необычные возрасты до моделирования."""
+    if data.isna().any().any() or data.duplicated(["year", "candidate"]).any():
+        raise ValueError("Пропуск или повтор кандидата в одной кампании")
+    ages = pd.to_datetime(data.election_date) - pd.to_datetime(data.birth)
+    if not ages.dt.days.equals(data.age_days):
+        raise ValueError("Возраст расходится с датами")
+    for year, pair in data.groupby("year"):
+        if len(pair) != 2 or set(pair.won) != {0, 1}:
+            raise ValueError(f"Неполная пара: {year}")
+        a, b = pair.itertuples(index=False)
+        if (a.candidate, a.age_days, b.candidate, b.age_days) != (
+            b.opponent,
+            b.opponent_age_days,
+            a.opponent,
+            a.opponent_age_days,
+        ):
+            raise ValueError(f"Несогласованные соперники: {year}")
+    years = data.age_days / DAYS_PER_YEAR
+    q1, q3 = years.quantile([0.25, 0.75])
+    spread = q3 - q1
+    unusual = ~years.between(q1 - 1.5 * spread, q3 + 1.5 * spread)
+    print(
+        "Строк, участников, классы:",
+        len(data),
+        data.candidate.nunique(),
+        data.won.value_counts().to_dict(),
+    )
+    print(
+        "Возраст: минимум, медиана, максимум", years.min(), years.median(), years.max()
+    )
+    print("Границы и наблюдения вне них:", q1 - 1.5 * spread, q3 + 1.5 * spread)
+    print(data.loc[unusual, ["year", "candidate", "birth"]].to_string(index=False))
+
+
+def freeze_age(models):
+    """Меняем только возраст первого кандидата у уже обученных сетей."""
+    ages = np.arange(45, 71)
+    fig, axes = plt.subplots(
+        1, 2, figsize=(8.5, 2.8), sharex=True, sharey=True, layout="constrained"
+    )
+    for axis, (kind, model) in zip(axes, models.items()):
+        for opponent, style in [(55, "-"), (65, "--")]:
+            pairs = np.column_stack((ages, np.full_like(ages, opponent)))
+            scores = model.predict_proba(pairs)[:, 1]
+            axis.plot(
+                ages,
+                scores,
+                style,
+                marker="o",
+                markevery=5,
+                label=f"Сопернику {opponent} лет",
+                markersize=3,
+            )
+            print(
+                kind,
+                opponent,
+                "для возрастов 45, 50, 55, 60, 65, 70:",
+                scores[::5].round(3),
+                "максимум при",
+                ages[scores.argmax()],
+            )
+        axis.axhline(0.5, lw=0.8, color="0.6", zorder=0)
+        axis.set(title=kind, xlabel="Возраст кандидата, лет", ylim=(0, 1))
+        axis.legend(fontsize=8, loc="lower right", frameon=False)
+        axis.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Оценка победы")
+    fig.savefig(FIGURE_FILE.with_name("Замораживание_возраста.png"), dpi=300)
+    plt.close(fig)
+
+
 def main():
     data = pd.read_csv(DATA_FILE).sort_values("year", kind="stable")
+    inspect_data(data)
     winners = data.loc[data["won"] == 1]
     # Считаем выборы по строкам победителей, иначе каждая пара учтётся дважды.
     for label, group in [
@@ -183,6 +255,7 @@ def main():
     print("Средняя ошибка на тесте:")
     print(errors.mean().round(4).to_string())
     draw_figure(winners, errors)
+    freeze_age(models)
 
 
 if __name__ == "__main__":
