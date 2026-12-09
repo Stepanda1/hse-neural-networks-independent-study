@@ -85,7 +85,17 @@ def choose_size(kind, development):
     return max(totals, key=lambda size: (totals[size], -size))
 
 
-def draw_figure(winners, model):
+def yearly_errors(models, test):
+    """Средний квадрат ошибки по двум кандидатам в каждой кампании."""
+    errors = {}
+    for name, model in models.items():
+        scores = model.predict_proba(ages_in_years(test))[:, 1]
+        squared = (scores - test["won"]) ** 2
+        errors[name] = squared.groupby(test["year"]).mean()
+    return pd.DataFrame(errors)
+
+
+def draw_figure(winners, errors):
     fig, (history, response) = plt.subplots(
         1,
         2,
@@ -114,30 +124,33 @@ def draw_figure(winners, model):
         yticks=range(0, 81, 20),
         xticks=[1900, 1940, 1980, 2024],
     )
+    history.axvspan(FIRST_TEST_YEAR, winners["year"].max(), color="#e4edf2", zorder=0)
+    history.text(2010, 6, "Тест", ha="center", color="#40515c", fontsize=8)
     history.legend(loc="lower left", fontsize=8, frameon=False)
 
-    # Справа меняем только возраст кандидата. Каждая линия соответствует
-    # одному возрасту соперника, который остаётся постоянным.
-    candidate_ages = np.array([45, 55, 65])
-    for opponent_age, marker in [(55, "o"), (65, "s")]:
-        pairs = np.column_stack((candidate_ages, np.full(3, opponent_age)))
-        scores = model.predict_proba(pairs)[:, 1]
+    # Высота точки показывает ошибку сети на двух строках одних выборов.
+    for name, style, color in [
+        ("Персептрон", "o-", "#235578"),
+        ("Радиально-базисная", "s--", "#aa542c"),
+    ]:
         response.plot(
-            candidate_ages,
-            scores,
-            marker=marker,
+            errors.index,
+            errors[name],
+            style,
+            label=name,
+            color=color,
+            markersize=4,
             linewidth=1.4,
-            label=f"Сопернику {opponent_age} лет",
         )
-        print(f"Сопернику {opponent_age} лет: {scores.round(3)}")
+    response.axhline(0.25, linestyle=":", color="0.35", label="Оценка 0,5 для всех")
     response.set(
-        title="Оценка персептрона",
-        xlabel="Возраст кандидата, лет",
-        ylabel="Оценка сети",
-        xticks=candidate_ages,
+        title="Ошибка по выборам: ниже лучше",
+        xlabel="Год выборов",
+        ylabel="Средний квадрат ошибки",
         ylim=(0, 1),
+        xticks=errors.index[::2],
     )
-    response.legend(fontsize=8)
+    response.legend(loc="upper left", fontsize=8, frameon=False)
     for axis in (history, response):
         axis.spines[["top", "right"]].set_visible(False)
     FIGURE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -165,7 +178,11 @@ def main():
         picks = predict_winners(model, test)
         print(f"{kind}, {sizes[kind]} нейронов, тест: {picks.won.sum()}/{len(picks)}")
         print(picks[["candidate", "won"]].to_string())
-    draw_figure(winners, models["Персептрон"])
+    errors = yearly_errors(models, test)
+    print(errors.round(4).to_string())
+    print("Средняя ошибка на тесте:")
+    print(errors.mean().round(4).to_string())
+    draw_figure(winners, errors)
 
 
 if __name__ == "__main__":
